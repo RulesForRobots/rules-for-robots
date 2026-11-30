@@ -8,7 +8,7 @@ This page gets the steps for moving a project once `rfr-core` and the plugins th
 
 1. Add the `rfr` marketplace and install the new plugins (`rfr-core@rfr` and the project's domain plugin).
 2. Run `/rfr-core:setup` again, which writes the rules from the new plugins.
-3. For a project on the full process, change each `uses:` line in its workflows to the new repository and tag.
+3. For a project on the old full process, install `rfr-process@rfr` and `rfr-gate@rfr`, and change each `uses:` line in its workflows to the new repository and tag. The old process plugin's GitHub parts are in `rfr-gate` here.
 4. Uninstall the old plugins from the project's settings.
 
 When no project uses the old marketplace, its repository moves into this organization as `rules-for-robots-legacy` and is archived. Links to it keep working.

@@ -9,7 +9,7 @@ Work across the organization's repositories, and the handoff for a session that 
 | 1 | Approve the rebuild plan | Done (archive pull request #279) |
 | 2 | Scaffold the organization | The agent's part is in pull requests on each repository; the maintainer's part is in Settings (below) |
 | 3 | Core, rules only: `rfr-core` with its guards, `setup`, and rules; tried on a throwaway repository, then one real project | Next |
-| 4 | Core, full process: `rfr-process` and `rfr-engineering` as its first stages; the gate tried on a throwaway repository first | |
+| 4 | Core, the process: `rfr-process` (the lifecycle, tried first in a folder with no remote), `rfr-gate` (GitHub enforcement, tried on a throwaway repository first), and `rfr-engineering` as its first stages | |
 | 5 | Move XR Studio In A Box, with `rfr-web`. The acceptance test: one approval, no interruptions, a preview and a tutorial at the end | |
 | 6 | The other projects, one at a time (Kettlebird website; Open3DPuppet with `rfr-unreal`), then the first stable release | |
 | 7 | Creation: `rfr-creation`, from the logo and intro-film trials | |
@@ -26,10 +26,31 @@ In Settings, not something an agent can do:
 - Each repository's social preview, from `brand/social/` in [RulesForRobots/.github](https://github.com/RulesForRobots/.github). The lines under the names on them have not been reviewed.
 - The `latest` branch of this repository, made from `main` once the scaffolding merges: it is the latest channel, and lists the same (empty) marketplace until plugins arrive.
 
+## The process, decided on 2026-11-30
+
+The maintainer's decisions, made after the rebuild plan. [docs/the-process.md](docs/the-process.md) has them in full for adopters.
+
+- `rfr-process` is a lifecycle that does not depend on GitHub or any host. Eight stages: concept, requirements, design, documentation, test, implement, demo, deploy.
+- A project starts as a thin envelope of all eight and is refined from there. The same cycle applies to the system and to each module.
+- State is a grid of modules by stages. A change marks later cells stale; a problem found later raises a question on the earlier cell.
+- Documentation is user-facing, written before the product, with mock-ups and step-by-step instructions. It is a second specification, a source of tests, and what the demo follows.
+- You approve concept, requirements, design, documentation, and deploy. Agents carry out test, implement, and demo.
+- An approval is a decision record committed to the project, which the core guards stop agents from writing.
+- `rfr-gate` is its own plugin, in Core: approvals as GitHub reviews, the `rfr-agent` App, branch protection, the reusable workflow. The README now offers three setups.
+- The smallest process is one file with eight headings.
+
+Still open, for step 4:
+
+- How you record an approval so that a guard can tell it from one an agent wrote.
+- The file layout and the format of the state grid.
+- Whether this agrees with the rebuild plan's sections on the process and its "packet". Here a packet is read as the requirements, design, and documentation of one feature. The session that wrote this could not read the plan.
+- Core's README and roadmap do not have `rfr-gate` yet.
+
 ## Handoff
 
 - **State on 2026-11-15:** the six repositories are scaffolded, each in one pull request: this front door with an empty `rfr` marketplace; `.github` with the profile, brand, and community files; Core and Engineering with CI and the release workflow working on an empty plugin (`rfr-core`, `rfr-engineering`, both 0.1.0 and not for release); Creation and Research with their scope and no plugin.
 - **The old repository** (`lifelike-and-believable/rules-for-robots`) is frozen for features and is still what projects use. Its `docs/handoff.md` has the full history up to the rebuild.
 - **CI in every domain repository** is a copy of Core's (`.github/scripts/`, `ci.yml`, `release.yml`); change it in Core first. Why: Core's ADR 0001.
 - **Releases** are the maintainer's decision: Actions, Release, Run workflow, in the repository that holds the plugin. Dry run by default.
+- **State on 2026-11-30:** the process was redefined (section above) and the front door's README and docs changed to match. No plugin code changed.
 - **Next:** step 3 in Core. Its roadmap lists what carries over, including a guard fix found while planning this: the MCP guard refused Claude Code's own session tool `add_repo`, which changes the session and not an outside service.
