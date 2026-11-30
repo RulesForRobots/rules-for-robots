@@ -129,4 +129,4 @@ src/, tests/        wherever the project's tools expect them
 
 ## What a domain plugin adds
 
-`rfr-process` defines what a stage is and keeps the state. A domain plugin supplies what the stages hold for its kind of work: `rfr-engineering` for software, with its test rules, reviewers, and tutorials.
+`rfr-process` defines what a stage is and keeps the state. A domain plugin supplies what the stages hold for its kind of work: `rfr-engineering` for software, with its test rules, reviewers, and tutorials. The eight stages are the same in every domain. A domain may divide one into parts of its own, as software's requirements divide into personas, epics, and stories.

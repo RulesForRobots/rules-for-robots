@@ -1,6 +1,6 @@
 # Roadmap
 
-Work across the organization's repositories, and the handoff for a session that has none of the conversation behind it. Each repository's own open work is in its `ROADMAP.md`. The plan is the [rebuild plan](https://github.com/lifelike-and-believable/rules-for-robots/blob/main/docs/rebuild-plan.md), approved on 2026-11-15; its section 10 has the maintainer's decisions (D1 to D8).
+Work across the organization's repositories, and the handoff for a session that has none of the conversation behind it. Each repository's own open work is in its `ROADMAP.md`. The plan is the [rebuild plan](https://github.com/lifelike-and-believable/rules-for-robots/blob/3f422311c6c331689ea69a3d94e41e3dd052cb07/docs/rebuild-plan.md), approved on 2026-11-15; its section 10 has the maintainer's decisions (D1 to D8).
 
 ## The steps
 
@@ -87,15 +87,22 @@ Demo and deploy:
 - The deploy cell is a release plan the agent drafts and the person approves, under the Deploy heading or in `process/deploy.md`: what and where, how to undo it, and the demo's hash. It is built from the demo, so the usual staleness blocks a deployment after any later change.
 - `process/deployments.jsonl` gets a line per release, written by a script: when, what (the product's hash, and the commit or version where there is one), where, and how it went. It keeps everything.
 
+Checked against the rebuild plan and the archive's process specs on 2026-11-30:
+
+- A packet is the cells one approval line covers for one feature, in whichever rows it touches. In the archive it was one feature's story, design, and user documentation in one pull request (stages 5 to 7), which is the same thing by feature; the grid's rows are modules, and a feature can touch several.
+- The eight stages are fixed in `rfr-process`. A domain plugin may divide a stage into parts of its own; it does not declare stages of its own. This narrows decision D4, where domains declare the stages: the archive's thirteen fit inside the eight.
+- Much of today's design was already in the archive under other names, so there is code to carry over: `[assumed]` markers (the assumptions section), `[open]` markers (`questions.md`), the batched interview with a proposed answer for each question, the review packet at the top of a pull request (what the approval step shows), and `derived-from` links (`from` in `state.json`).
+- One real difference for the carried code: the archive keeps `status: approved` and its hashes in each artifact's front matter, and the rewrite plan says to keep that. Here they are in `approvals.jsonl`.
+- The archive's decisions file is the delivery run's log, one per branch, of steps done, left for later, or set aside. `approvals.jsonl` does not replace it; both are kept.
+
 Still open, for step 4:
 
 - To try on the throwaway: that the prompt hook sees a plugin command such as `/rfr-process:approve` as typed, and whether the sandbox can make the record read-only to the agent's shell while the hook still writes it.
-- Whether this agrees with the rebuild plan's sections on the process and its "packet". Here a packet is read as the requirements, design, and documentation of one feature. The session that wrote this could not read the plan.
 
 ## Handoff
 
 - **State on 2026-11-15:** the six repositories are scaffolded, each in one pull request: this front door with an empty `rfr` marketplace; `.github` with the profile, brand, and community files; Core and Engineering with CI and the release workflow working on an empty plugin (`rfr-core`, `rfr-engineering`, both 0.1.0 and not for release); Creation and Research with their scope and no plugin.
-- **The old repository** (`lifelike-and-believable/rules-for-robots`) is frozen for features and is still what projects use. Its `docs/handoff.md` has the full history up to the rebuild.
+- **The old repository** (`lifelike-and-believable/rules-for-robots`) is frozen for features and is still what projects use. It is retired once the new plugins are ready (step 8). The rebuild plan is not on its `main`: it is on the branch `claude/bold-tesla-umfbvm`, and links here point at that commit. Merge the branch before archiving, so the plan is not lost with it. Its `docs/handoff.md` has the full history up to the rebuild.
 - **CI in every domain repository** is a copy of Core's (`.github/scripts/`, `ci.yml`, `release.yml`); change it in Core first. Why: Core's ADR 0001.
 - **Releases** are the maintainer's decision: Actions, Release, Run workflow, in the repository that holds the plugin. Dry run by default.
 - **State on 2026-11-30:** the process was redefined (section above) and the front door's README and docs changed to match. No plugin code changed.
