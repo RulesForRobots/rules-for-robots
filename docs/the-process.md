@@ -1,6 +1,6 @@
 # The process
 
-**Status:** this page describes `rfr-process` as it is being built ([roadmap](../ROADMAP.md), step 4). It is not released, and the file names and commands are not settled.
+**Status:** this page describes `rfr-process` as it is being built ([roadmap](../ROADMAP.md), step 4). It is not released, and the commands and file formats are not settled.
 
 `rfr-process` is a lifecycle for a project, kept as plain files in the project. It does not need GitHub or any other host; it works in a folder with no remote. For a project on GitHub, `rfr-gate` adds enforcement on top (see [Approvals](#approvals)).
 
@@ -66,9 +66,43 @@ Two things keep a straight-through run honest:
 - **When an agent asks.** Only when the answer cannot be worked out or looked up and a wrong guess would change the shape of the work: who the users are, a constraint, a choice between two different products. It asks at the start, in one batch. A question that comes up later is raised on the cell it affects, and the run continues with whatever does not depend on it.
 - **The assumptions list.** Each time an agent chooses between real alternatives, or fills a gap the idea left open, it writes down what it chose and why. You review the documentation and this list. The documentation shows what you would get; the list shows what was decided for you.
 
-## Size
+## Where it lives
 
-The process is the same for a small project; each stage just holds less. The smallest version is one file with the eight headings and a line or two under each. A stage moves to its own file when it outgrows that, and to a folder per module when the project has modules.
+Everything the process owns is in one folder, `process/`. The process is the same for a small project; each stage just holds less. The smallest version is one file you write and two that tools keep:
+
+```
+process/
+  README.md         the eight headings, a line or two under each
+  approvals.jsonl   the record of approvals, written by the hook
+  state.json        the grid, written by a script
+```
+
+A project that has grown:
+
+```
+process/
+  README.md         still the eight headings; each holds text or a link
+  concept.md
+  requirements.md
+  design.md         the modules and their interfaces
+  modules/
+    capture/
+      README.md     the same eight headings, for this module
+      design.md     moved out when it outgrew its heading
+  questions.md
+  approvals.jsonl
+  state.json
+docs/               the documentation, where users will read it
+src/, tests/        wherever the project's tools expect them
+```
+
+- **`README.md` is always the way in.** At any size it has the eight headings. A stage that outgrows its heading moves to its own file, or a folder, and the heading becomes a link.
+- **A cell is a section, a file, or a folder,** and that is what an approval hashes. In the one-file project, approving the design hashes the text under "Design", so a later change under "Test" does not lapse it.
+- **A module repeats the pattern,** in its own folder with its own `README.md`.
+- **The project's files stay where they are.** Tests, the product, and the documentation are in their usual places, and `state.json` records where. The documentation is in its final place from the start, so its mock-ups and links never move and the demo follows the files users will read. Publish it from releases; a site published straight from the main branch would describe what is not built yet.
+- **Status is worked out, never kept by hand.** `state.json` holds where each cell lives and which earlier cells it was built against. Whether a cell is approved or stale comes from that and the record.
+- **Assumptions are inside the cell they belong to,** in a section at its end. They are part of what you approve, so they are hashed with it, and the approval step gathers them into one list.
+- **Questions are outside, in `questions.md`.** A question raised on an approved cell must not change it, or the approval would lapse before you had answered.
 
 ## What a domain plugin adds
 

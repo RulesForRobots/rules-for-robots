@@ -40,11 +40,15 @@ The maintainer's decisions, made after the rebuild plan. [docs/the-process.md](d
 - Two ways to run the first four stages: straight through, the default, where agents write concept to documentation in one run and the person approves all four at once; or stage by stage, for large or high-stakes work. Straight through needs a rule for when an agent may ask (only what it cannot work out and cannot cheaply get wrong, in one batch at the start) and an assumptions list reviewed with the documentation.
 - `rfr-gate` is its own plugin, in Core: approvals as GitHub reviews, the `rfr-agent` App, branch protection, the reusable workflow. The README now offers three setups.
 - The smallest process is one file with eight headings.
+- The layout: everything the process owns is in a visible `process/` folder. `README.md` always has the eight headings, each holding text or a link; a stage moves to its own file or folder when it outgrows its heading; a module repeats the pattern under `modules/<name>/`. `approvals.jsonl` is the record and `state.json` the grid, both written by tools. A cell is a section, a file, or a folder, and an approval hashes that.
+- Tests, the product, and the documentation stay in the project's own places, with `state.json` pointing at them. Documentation is in its final place from the start, not in a drafts folder.
+- Status is computed from `state.json` and the record. Assumptions are a section inside the cell they belong to, and are hashed with it; questions are in `process/questions.md`, outside the hashed content, so raising one does not lapse an approval.
 
 Still open, for step 4:
 
 - To try on the throwaway: that the prompt hook sees a plugin command such as `/rfr-process:approve` as typed, and whether the sandbox can make the record read-only to the agent's shell while the hook still writes it.
-- The file layout, and the formats of the state grid, the approval record, and the assumptions list.
+- The formats of `state.json`, a line of `approvals.jsonl`, and the assumptions section, and the exact rule for hashing a section.
+- Where demo evidence and the record of deployments are kept, and how much history of each.
 - Whether this agrees with the rebuild plan's sections on the process and its "packet". Here a packet is read as the requirements, design, and documentation of one feature. The session that wrote this could not read the plan.
 - Core's README and roadmap do not have `rfr-gate` yet.
 
