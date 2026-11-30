@@ -44,10 +44,18 @@ The maintainer's decisions, made after the rebuild plan. [docs/the-process.md](d
 - Tests, the product, and the documentation stay in the project's own places, with `state.json` pointing at them. Documentation is in its final place from the start, not in a drafts folder.
 - Status is computed from `state.json` and the record. Assumptions are a section inside the cell they belong to, and are hashed with it; questions are in `process/questions.md`, outside the hashed content, so raising one does not lapse an approval.
 
+The hashing rule, one implementation shared by the hook, the guards, the status script, and the gate:
+
+- SHA-256, written `sha256:<hex>`. It never consults git, because some small projects are a plain folder. Git is expected in most projects, and needed only for the gate and for showing what changed since an approval.
+- Text is tidied first: line endings to LF, trailing whitespace on each line dropped, blank lines at the start and end dropped. A file with a NUL byte near its start is binary and hashed as it is. The known gap: a change to only a Markdown two-space line break goes unseen.
+- A section is the text under its heading up to the next heading of the same or a higher level, without the heading line and with deeper headings. Headings inside code fences do not count.
+- A single file is its tidied content. Several files hash a sorted list of path (from the project root, forward slashes) and content hash, one line per file; the files are those the cell's patterns in `state.json` match, less a fixed list of junk such as `.DS_Store`.
+- Hashed from the files on disk when the approval is typed. One hash per cell; a straight-through approval is one line listing four cells.
+
 Still open, for step 4:
 
 - To try on the throwaway: that the prompt hook sees a plugin command such as `/rfr-process:approve` as typed, and whether the sandbox can make the record read-only to the agent's shell while the hook still writes it.
-- The formats of `state.json`, a line of `approvals.jsonl`, and the assumptions section, and the exact rule for hashing a section.
+- The formats of `state.json`, a line of `approvals.jsonl`, and the assumptions section.
 - Where demo evidence and the record of deployments are kept, and how much history of each.
 - Whether this agrees with the rebuild plan's sections on the process and its "packet". Here a packet is read as the requirements, design, and documentation of one feature. The session that wrote this could not read the plan.
 - Core's README and roadmap do not have `rfr-gate` yet.

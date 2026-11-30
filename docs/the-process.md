@@ -2,7 +2,7 @@
 
 **Status:** this page describes `rfr-process` as it is being built ([roadmap](../ROADMAP.md), step 4). It is not released, and the commands and file formats are not settled.
 
-`rfr-process` is a lifecycle for a project, kept as plain files in the project. It does not need GitHub or any other host; it works in a folder with no remote. For a project on GitHub, `rfr-gate` adds enforcement on top (see [Approvals](#approvals)).
+`rfr-process` is a lifecycle for a project, kept as plain files in the project. It does not need GitHub or any other host. Most projects will keep it in git, but it also works in a plain folder. For a project on GitHub, `rfr-gate` adds enforcement on top (see [Approvals](#approvals)).
 
 ## The stages
 
@@ -38,9 +38,9 @@ This is how the work can be refined at any stage without losing track of what th
 
 ## Approvals
 
-An approval is one line added to a record committed to the project. The line says what was approved (the stage and the module), a hash of its content, who approved, when, and how.
+An approval is one line added to a record kept in the project, and committed with it where the project uses git. The line says what was approved (the stage and the module), a hash of its content, who approved, when, and how.
 
-The hash is what makes an approval hold. A cell is approved only while a line matches its content as it is now, so changing an approved artifact lapses its approval, and nothing has to keep a status up to date. The `rfr-core` guards refuse test, implement, demo, and deploy work that depends on a cell with no matching line.
+The hash is what makes an approval hold. A cell is approved only while a line matches its content as it is now, so changing an approved artifact lapses its approval, and nothing has to keep a status up to date. Changing the words lapses it; so does renaming or moving a page of a cell made of several files, or moving a stage out of `README.md` into its own file. Reformatting does not: line endings and trailing spaces are ignored. In a git project, the approval step shows what changed since you last approved. The `rfr-core` guards refuse test, implement, demo, and deploy work that depends on a cell with no matching line.
 
 A line is written in one of three ways, in the same format:
 
