@@ -17,4 +17,5 @@ Read [ROADMAP.md](ROADMAP.md) first: it has the work across repositories and the
 ## Writing
 
 - The README leads with the choice between "rules only", "process", and "process with the gate", so a project reads only as much as it uses.
+- The documentation stands on its own. A page does not link to the earlier repository (`lifelike-and-believable/rules-for-robots`) or send a reader there; what it would point at is brought here first. The exceptions, all temporary, are listed in the roadmap.
 - Canadian English. Plain sentences; no emphatic capitals, few em dashes, no "it's not X, it's Y" constructions.
