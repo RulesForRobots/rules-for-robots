@@ -35,14 +35,17 @@ The maintainer's decisions, made after the rebuild plan. [docs/the-process.md](d
 - State is a grid of modules by stages. A change marks later cells stale; a problem found later raises a question on the earlier cell.
 - Documentation is user-facing, written before the product, with mock-ups and step-by-step instructions. It is a second specification, a source of tests, and what the demo follows.
 - You approve concept, requirements, design, documentation, and deploy. Agents carry out test, implement, and demo.
-- An approval is a decision record committed to the project, which the core guards stop agents from writing.
+- An approval is one line in a record committed to the project: what, a hash of its content, who, when, and how. A cell is approved only while a line matches its current content, so an edit lapses the approval.
+- Three ways to write a line, one format: typed (a hook writes it when the person types the approval; the default, and a safeguard, not proof), signed (the person's key; allowed for by the format, not built until needed, and local sessions only), and review (written by `rfr-gate` from a GitHub review). Why typed is not proof: the prompt hook also fires for scheduled tasks, subagent reports, and messages from other sessions, with nothing to tell them apart.
+- Two ways to run the first four stages: stage by stage, or straight through, where agents write concept to documentation in one run and the person approves all four at once. Straight through needs a rule for when an agent may ask (only what it cannot work out and cannot cheaply get wrong, in one batch at the start) and an assumptions list reviewed with the documentation.
 - `rfr-gate` is its own plugin, in Core: approvals as GitHub reviews, the `rfr-agent` App, branch protection, the reusable workflow. The README now offers three setups.
 - The smallest process is one file with eight headings.
 
 Still open, for step 4:
 
-- How you record an approval so that a guard can tell it from one an agent wrote.
-- The file layout and the format of the state grid.
+- To try on the throwaway: that the prompt hook sees a plugin command such as `/rfr-process:approve` as typed, and whether the sandbox can make the record read-only to the agent's shell while the hook still writes it.
+- Which of the two ways of running the first four stages is the default.
+- The file layout, and the formats of the state grid, the approval record, and the assumptions list.
 - Whether this agrees with the rebuild plan's sections on the process and its "packet". Here a packet is read as the requirements, design, and documentation of one feature. The session that wrote this could not read the plan.
 - Core's README and roadmap do not have `rfr-gate` yet.
 

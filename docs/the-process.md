@@ -32,17 +32,39 @@ The same cycle applies to the whole system and to each module in it. A module's 
 The state of a project is a grid, with its modules down the side and the stages across the top. Each cell says how far along that artifact is and whether it still agrees with its neighbours.
 
 - A change to a cell marks the cells after it as stale. Change a requirement, and the design, documentation, tests, and code for that module need another look.
-- A problem found in a later cell raises a question on the earlier one. An agent that finds a hole in the requirements while writing documentation asks; it does not edit an approved artifact to fit.
+- A problem found in a later cell raises a question on the earlier one. An agent that finds a hole in approved requirements while writing documentation raises it; it does not quietly edit them to fit, and if it did, their approval would lapse.
 
 This is how the work can be refined at any stage without losing track of what the change touches.
 
 ## Approvals
 
-An approval is a decision record committed to the project. The `rfr-core` guards refuse to let an agent write one, and refuse work that depends on a decision nobody has approved.
+An approval is one line added to a record committed to the project. The line says what was approved (the stage and the module), a hash of its content, who approved, when, and how.
 
-Approve the envelope once, and agents carry it through test, implement, and demo without asking. The next thing you see is the demo and the request to deploy.
+The hash is what makes an approval hold. A cell is approved only while a line matches its content as it is now, so changing an approved artifact lapses its approval, and nothing has to keep a status up to date. The `rfr-core` guards refuse test, implement, demo, and deploy work that depends on a cell with no matching line.
 
-Without the gate, the record is evidence and a safeguard against accidents and drift. It does not prove who approved. `rfr-gate` does that for a project on GitHub: approvals are reviews by you, the agent works under a separate identity that cannot approve, and branch protection and CI enforce it.
+A line is written in one of three ways, in the same format:
+
+| How | Who writes the line | What it shows |
+|---|---|---|
+| Typed | A hook script, when you type the approval, for example `/rfr-process:approve design`. The model does not write it, and the guards refuse its attempts to | A safeguard against accidents and drift. An agent set on forging one could |
+| Signed | You, with a key that needs your passphrase or touch, in a local session | Who approved, with no host. Not built until a project needs it |
+| Review | `rfr-gate`, from your review on GitHub | Who approved, enforced by GitHub |
+
+Typed is what `rfr-process` uses on its own. It does not prove who approved, because nothing inside Claude Code can tell a prompt you typed from one a scheduled task or another session sent. `rfr-gate` gives that proof for a project on GitHub: approvals are reviews by you, the agent works under a separate identity that cannot approve, and branch protection and CI enforce it.
+
+## How often you are asked
+
+There are two ways to run the first four stages.
+
+- **Stage by stage.** You approve the concept, then the requirements, then the design, then the documentation. An agent does not start a stage until the one before it is approved.
+- **Straight through.** You give the idea. Agents write the concept, requirements, design, and documentation in one run, and you approve all four together at the end, as one line in the record.
+
+Either way, nothing after documentation starts without your approval, and agents then carry the work through test, implement, and demo without asking. Run straight through, a piece of work stops for you twice: after the documentation, and before the deployment.
+
+Two things keep a straight-through run honest:
+
+- **When an agent asks.** Only when the answer cannot be worked out or looked up and a wrong guess would change the shape of the work: who the users are, a constraint, a choice between two different products. It asks at the start, in one batch. A question that comes up later is raised on the cell it affects, and the run continues with whatever does not depend on it.
+- **The assumptions list.** Each time an agent chooses between real alternatives, or fills a gap the idea left open, it writes down what it chose and why. You review the documentation and this list. The documentation shows what you would get; the list shows what was decided for you.
 
 ## Size
 
