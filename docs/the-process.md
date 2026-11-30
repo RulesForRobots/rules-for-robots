@@ -66,7 +66,7 @@ Either way, nothing after documentation starts without your approval, and agents
 Two things keep a straight-through run honest:
 
 - **When an agent asks.** Only when the answer cannot be worked out or looked up and a wrong guess would change the shape of the work: who the users are, a constraint, a choice between two different products. It asks at the start, in one batch. A question that comes up later is raised on the cell it affects, and the run continues with whatever does not depend on it.
-- **The assumptions list.** Each time an agent chooses between real alternatives, or fills a gap the idea left open, it writes down what it chose and why. You review the documentation and this list. The documentation shows what you would get; the list shows what was decided for you.
+- **The assumptions list.** Each time an agent chooses between real alternatives, or fills a gap the idea left open, it writes down what it chose, why, and what would change if the choice were wrong. The test for writing one down: would a different choice change the documentation or a module's interface? You review the documentation and this list. The documentation shows what you would get; the list shows what was decided for you. Once approved, an entry stays where it is as the reasoning behind a decision, and later approvals show you only the entries that are new or changed.
 
 ## Where it lives
 

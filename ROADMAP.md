@@ -64,10 +64,17 @@ A line of `approvals.jsonl`:
 - Two things are computed, separately: approved (a record line matches the cell's hash) and current (every hash in `from` still matches). Guards allow test, implement, and demo only from cells that are both.
 - An agent may mark a stale, approved cell current without changing it, with a reason. The reason is kept in `state.json`, not in the cell, because writing in the cell would lapse its approval. The next approval step lists these beside the assumptions.
 
+The assumptions section:
+
+- A list under the fixed heading "Assumptions", at the end of each of the four approved cells, one level below the cell's heading. Only the heading is read by tools, to gather the lists.
+- Each entry, in prose: the choice in bold, stated as a fact about the product; why it was open and why this way; what changes if it is wrong.
+- The test for an entry: would a different choice change the documentation or a module's interface? Test and implement cells have no assumptions; a choice there that passes the test is raised as a question on the design or documentation.
+- Approved entries stay in place. The approval step shows only entries new or changed since the last approval (all of them in a plain folder). Disagreeing with one means the cell changes and comes back; entries are not approved one at a time.
+
 Still open, for step 4:
 
 - To try on the throwaway: that the prompt hook sees a plugin command such as `/rfr-process:approve` as typed, and whether the sandbox can make the record read-only to the agent's shell while the hook still writes it.
-- The format of the assumptions section, and of `questions.md`.
+- The format of `questions.md`.
 - Where demo evidence and the record of deployments are kept, and how much history of each.
 - Whether this agrees with the rebuild plan's sections on the process and its "packet". Here a packet is read as the requirements, design, and documentation of one feature. The session that wrote this could not read the plan.
 - Core's README and roadmap do not have `rfr-gate` yet.
