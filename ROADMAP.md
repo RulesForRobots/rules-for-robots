@@ -9,7 +9,7 @@ Work across the organization's repositories, and the handoff for a session that 
 | 1 | Approve the rebuild plan | Done (archive pull request #279) |
 | 2 | Scaffold the organization | The agent's part is in pull requests on each repository; the maintainer's part is in Settings (below) |
 | 3 | Core, rules only: `rfr-core` with its guards, `setup`, and rules; tried on a throwaway repository, then one real project | Next |
-| 4 | Core, full process: `rfr-process` and `rfr-engineering` as its first stages; the gate tried on a throwaway repository first | |
+| 4 | Core, the process: `rfr-process` (the lifecycle, tried first in a folder with no remote), `rfr-gate` (GitHub enforcement, tried on a throwaway repository first), and `rfr-engineering` as its first stages | |
 | 5 | Move XR Studio In A Box, with `rfr-web`. The acceptance test: one approval, no interruptions, a preview and a tutorial at the end | |
 | 6 | The other projects, one at a time (Kettlebird website; Open3DPuppet with `rfr-unreal`), then the first stable release | |
 | 7 | Creation: `rfr-creation`, from the logo and intro-film trials | |
@@ -26,10 +26,77 @@ In Settings, not something an agent can do:
 - Each repository's social preview, from `brand/social/` in [RulesForRobots/.github](https://github.com/RulesForRobots/.github). The lines under the names on them have not been reviewed.
 - The `latest` branch of this repository, made from `main` once the scaffolding merges: it is the latest channel, and lists the same (empty) marketplace until plugins arrive.
 
+## The process, decided on 2026-11-30
+
+The maintainer's decisions, made after the rebuild plan. [docs/the-process.md](docs/the-process.md) has them in full for adopters.
+
+- `rfr-process` is a lifecycle that does not depend on GitHub or any host. Eight stages: concept, requirements, design, documentation, test, implement, demo, deploy.
+- A project starts as a thin envelope of all eight and is refined from there. The same cycle applies to the system and to each module.
+- State is a grid of modules by stages. A change marks later cells stale; a problem found later raises a question on the earlier cell.
+- Documentation is user-facing, written before the product, with mock-ups and step-by-step instructions. It is a second specification, a source of tests, and what the demo follows.
+- You approve concept, requirements, design, documentation, and deploy. Agents carry out test, implement, and demo.
+- An approval is one line in a record committed to the project: what, a hash of its content, who, when, and how. A cell is approved only while a line matches its current content, so an edit lapses the approval.
+- Three ways to write a line, one format: typed (a hook writes it when the person types the approval; the default, and a safeguard, not proof), signed (the person's key; allowed for by the format, not built until needed, and local sessions only), and review (written by `rfr-gate` from a GitHub review). Why typed is not proof: the prompt hook also fires for scheduled tasks, subagent reports, and messages from other sessions, with nothing to tell them apart.
+- Two ways to run the first four stages: straight through, the default, where agents write concept to documentation in one run and the person approves all four at once; or stage by stage, for large or high-stakes work. Straight through needs a rule for when an agent may ask (only what it cannot work out and cannot cheaply get wrong, in one batch at the start) and an assumptions list reviewed with the documentation.
+- `rfr-gate` is its own plugin, in Core: approvals as GitHub reviews, the `rfr-agent` App, branch protection, the reusable workflow. The README now offers three setups.
+- The smallest process is one file with eight headings.
+- The layout: everything the process owns is in a visible `process/` folder. `README.md` always has the eight headings, each holding text or a link; a stage moves to its own file or folder when it outgrows its heading; a module repeats the pattern under `modules/<name>/`. `approvals.jsonl` is the record and `state.json` the grid, both written by tools. A cell is a section, a file, or a folder, and an approval hashes that.
+- Tests, the product, and the documentation stay in the project's own places, with `state.json` pointing at them. Documentation is in its final place from the start, not in a drafts folder.
+- Status is computed from `state.json` and the record. Assumptions are a section inside the cell they belong to, and are hashed with it; questions are in `process/questions.md`, outside the hashed content, so raising one does not lapse an approval.
+
+The hashing rule, one implementation shared by the hook, the guards, the status script, and the gate:
+
+- SHA-256, written `sha256:<hex>`. It never consults git, because some small projects are a plain folder. Git is expected in most projects, and needed only for the gate and for showing what changed since an approval.
+- Text is tidied first: line endings to LF, trailing whitespace on each line dropped, blank lines at the start and end dropped. A file with a NUL byte near its start is binary and hashed as it is. The known gap: a change to only a Markdown two-space line break goes unseen.
+- A section is the text under its heading up to the next heading of the same or a higher level, without the heading line and with deeper headings. Headings inside code fences do not count.
+- A single file is its tidied content. Several files hash a sorted list of path (from the project root, forward slashes) and content hash, one line per file; the files are those the cell's patterns in `state.json` match, less a fixed list of junk such as `.DS_Store`.
+- Hashed from the files on disk when the approval is typed. One hash per cell; a straight-through approval is one line listing four cells.
+
+A line of `approvals.jsonl`:
+
+- Fields: `v` (format version, 1), `at` (UTC time), `by` (a name; from git's configuration, or the computer's user name in a plain folder; no email address), `how` (`typed`, `signed`, or `review`), `said` (the line as typed), and `cells`, one entry per cell with `stage`, `hash`, and `module` when it is not the system row. A signed line adds `sig`; a review line adds the review's address.
+- The file is only added to. Approving a cell again is a new line, and the latest line that matches counts. A refusal is not recorded: the person says what to change and the artifact comes back.
+
+`state.json`:
+
+- One per row: `process/state.json` for the system, `process/modules/<name>/state.json` for a module, so parallel work on modules does not conflict. Setup tells git to merge `approvals.jsonl` by keeping both sides' lines; their order does not matter.
+- `v`, and `cells` keyed by stage. Each cell has `at`, in one of three shapes (`file` and `section`; `file`; `files`, a list of path patterns), and `from`, a map of the earlier cells it was built against (`system/design`, `capture/requirements`) to the hash each had then. A script writes `from`; which cells feed which is a default the plugins supply.
+- Two things are computed, separately: approved (a record line matches the cell's hash) and current (every hash in `from` still matches). Guards allow test, implement, and demo only from cells that are both.
+- An agent may mark a stale, approved cell current without changing it, with a reason. The reason is kept in `state.json`, not in the cell, because writing in the cell would lapse its approval. The next approval step lists these beside the assumptions.
+
+The assumptions section:
+
+- A list under the fixed heading "Assumptions", at the end of each of the four approved cells, one level below the cell's heading. Only the heading is read by tools, to gather the lists.
+- Each entry, in prose: the choice in bold, stated as a fact about the product; why it was open and why this way; what changes if it is wrong.
+- The test for an entry: would a different choice change the documentation or a module's interface? Test and implement cells have no assumptions; a choice there that passes the test is raised as a question on the design or documentation.
+- Approved entries stay in place. The approval step shows only entries new or changed since the last approval (all of them in a plain folder). Disagreeing with one means the cell changes and comes back; entries are not approved one at a time.
+
+`questions.md`:
+
+- One per row, beside `state.json`; a question is filed under the row it is about. (This replaces the single `process/questions.md` of the first layout.)
+- Each entry: a heading that is the question; the lines `About:` (the cell that would change), `Raised from:` (the cell and date), and `Blocks:` (cells that cannot proceed); what was found; and a suggested answer with what it would change.
+- Tools read only `About` and `Blocks`. Guards refuse test, implement, and demo work on a cell an open question blocks.
+- The person answers in conversation; the agent changes the cell, which lapses its approval and brings it back. Once that is approved the entry is deleted, so the file holds only open questions.
+
+Demo and deploy:
+
+- The demo is `process/demo/README.md` with `process/demo/evidence/` (under `modules/<name>/` for a module). A script writes the header: the hashes of the documentation and the product it ran against, the date, steps run and passed, and how to try the product. Each documentation step has a line with its result and evidence; a real screenshot is set beside each mock-up.
+- A failed step means the demo is not done, and blocks the deployment. The remedy is to change the product, or the documentation through approval.
+- Evidence is committed, and each run replaces the folder. Earlier runs are in git's history; a plain folder keeps only the latest. A project that finds the images heavy can move them to Git's large-file storage.
+- The deploy cell is a release plan the agent drafts and the person approves, under the Deploy heading or in `process/deploy.md`: what and where, how to undo it, and the demo's hash. It is built from the demo, so the usual staleness blocks a deployment after any later change.
+- `process/deployments.jsonl` gets a line per release, written by a script: when, what (the product's hash, and the commit or version where there is one), where, and how it went. It keeps everything.
+
+Still open, for step 4:
+
+- To try on the throwaway: that the prompt hook sees a plugin command such as `/rfr-process:approve` as typed, and whether the sandbox can make the record read-only to the agent's shell while the hook still writes it.
+- Whether this agrees with the rebuild plan's sections on the process and its "packet". Here a packet is read as the requirements, design, and documentation of one feature. The session that wrote this could not read the plan.
+- Core's README and roadmap do not have `rfr-gate` yet.
+
 ## Handoff
 
 - **State on 2026-11-15:** the six repositories are scaffolded, each in one pull request: this front door with an empty `rfr` marketplace; `.github` with the profile, brand, and community files; Core and Engineering with CI and the release workflow working on an empty plugin (`rfr-core`, `rfr-engineering`, both 0.1.0 and not for release); Creation and Research with their scope and no plugin.
 - **The old repository** (`lifelike-and-believable/rules-for-robots`) is frozen for features and is still what projects use. Its `docs/handoff.md` has the full history up to the rebuild.
 - **CI in every domain repository** is a copy of Core's (`.github/scripts/`, `ci.yml`, `release.yml`); change it in Core first. Why: Core's ADR 0001.
 - **Releases** are the maintainer's decision: Actions, Release, Run workflow, in the repository that holds the plugin. Dry run by default.
+- **State on 2026-11-30:** the process was redefined (section above) and the front door's README and docs changed to match. No plugin code changed.
 - **Next:** step 3 in Core. Its roadmap lists what carries over, including a guard fix found while planning this: the MCP guard refused Claude Code's own session tool `add_repo`, which changes the session and not an outside service.

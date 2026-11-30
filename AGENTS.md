@@ -16,5 +16,5 @@ Read [ROADMAP.md](ROADMAP.md) first: it has the work across repositories and the
 
 ## Writing
 
-- The README leads with the choice between "rules only" and "full process", so a small project is not handed the whole process to read.
+- The README leads with the choice between "rules only", "process", and "process with the gate", so a project reads only as much as it uses.
 - Canadian English. Plain sentences; no emphatic capitals, few em dashes, no "it's not X, it's Y" constructions.
