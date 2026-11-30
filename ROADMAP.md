@@ -78,10 +78,17 @@ The assumptions section:
 - Tools read only `About` and `Blocks`. Guards refuse test, implement, and demo work on a cell an open question blocks.
 - The person answers in conversation; the agent changes the cell, which lapses its approval and brings it back. Once that is approved the entry is deleted, so the file holds only open questions.
 
+Demo and deploy:
+
+- The demo is `process/demo/README.md` with `process/demo/evidence/` (under `modules/<name>/` for a module). A script writes the header: the hashes of the documentation and the product it ran against, the date, steps run and passed, and how to try the product. Each documentation step has a line with its result and evidence; a real screenshot is set beside each mock-up.
+- A failed step means the demo is not done, and blocks the deployment. The remedy is to change the product, or the documentation through approval.
+- Evidence is committed, and each run replaces the folder. Earlier runs are in git's history; a plain folder keeps only the latest. A project that finds the images heavy can move them to Git's large-file storage.
+- The deploy cell is a release plan the agent drafts and the person approves, under the Deploy heading or in `process/deploy.md`: what and where, how to undo it, and the demo's hash. It is built from the demo, so the usual staleness blocks a deployment after any later change.
+- `process/deployments.jsonl` gets a line per release, written by a script: when, what (the product's hash, and the commit or version where there is one), where, and how it went. It keeps everything.
+
 Still open, for step 4:
 
 - To try on the throwaway: that the prompt hook sees a plugin command such as `/rfr-process:approve` as typed, and whether the sandbox can make the record read-only to the agent's shell while the hook still writes it.
-- Where demo evidence and the record of deployments are kept, and how much history of each.
 - Whether this agrees with the rebuild plan's sections on the process and its "packet". Here a packet is read as the requirements, design, and documentation of one feature. The session that wrote this could not read the plan.
 - Core's README and roadmap do not have `rfr-gate` yet.
 
