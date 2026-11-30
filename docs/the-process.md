@@ -34,7 +34,9 @@ The state of a project is a grid, with its modules down the side and the stages 
 - A change to a cell marks the cells after it as stale. Change a requirement, and the design, documentation, tests, and code for that module need another look.
 - A problem found in a later cell raises a question on the earlier one. An agent that finds a hole in approved requirements while writing documentation raises it; it does not quietly edit them to fit, and if it did, their approval would lapse.
 
-This is how the work can be refined at any stage without losing track of what the change touches.
+Two things are worked out for each cell, separately. It is approved while a line in the record matches its content. It is current while the earlier cells it was built from are as they were when it was built; otherwise it is stale. Change a requirement and approve it, and the design is stale but still approved, because its words have not changed. An agent then looks at it. If the design must change, it changes, its approval lapses, and it comes back to you. If it still fits, the agent marks it current with its reason, the approval stands, and you see the reason at your next approval.
+
+Test, implement, and demo work proceeds only from cells that are both approved and current. This is how the work can be refined at any stage without losing track of what the change touches.
 
 ## Approvals
 
@@ -89,6 +91,7 @@ process/
     capture/
       README.md     the same eight headings, for this module
       design.md     moved out when it outgrew its heading
+      state.json    this module's row of the grid
   questions.md
   approvals.jsonl
   state.json
@@ -100,7 +103,7 @@ src/, tests/        wherever the project's tools expect them
 - **A cell is a section, a file, or a folder,** and that is what an approval hashes. In the one-file project, approving the design hashes the text under "Design", so a later change under "Test" does not lapse it.
 - **A module repeats the pattern,** in its own folder with its own `README.md`.
 - **The project's files stay where they are.** Tests, the product, and the documentation are in their usual places, and `state.json` records where. The documentation is in its final place from the start, so its mock-ups and links never move and the demo follows the files users will read. Publish it from releases; a site published straight from the main branch would describe what is not built yet.
-- **Status is worked out, never kept by hand.** `state.json` holds where each cell lives and which earlier cells it was built against. Whether a cell is approved or stale comes from that and the record.
+- **Status is worked out, never kept by hand.** `state.json` holds where each cell lives and which earlier cells it was built against. Whether a cell is approved or stale comes from that and the record. Each module has its own `state.json`, so agents working on different modules do not collide.
 - **Assumptions are inside the cell they belong to,** in a section at its end. They are part of what you approve, so they are hashed with it, and the approval step gathers them into one list.
 - **Questions are outside, in `questions.md`.** A question raised on an approved cell must not change it, or the approval would lapse before you had answered.
 

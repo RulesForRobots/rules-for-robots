@@ -57,10 +57,17 @@ A line of `approvals.jsonl`:
 - Fields: `v` (format version, 1), `at` (UTC time), `by` (a name; from git's configuration, or the computer's user name in a plain folder; no email address), `how` (`typed`, `signed`, or `review`), `said` (the line as typed), and `cells`, one entry per cell with `stage`, `hash`, and `module` when it is not the system row. A signed line adds `sig`; a review line adds the review's address.
 - The file is only added to. Approving a cell again is a new line, and the latest line that matches counts. A refusal is not recorded: the person says what to change and the artifact comes back.
 
+`state.json`:
+
+- One per row: `process/state.json` for the system, `process/modules/<name>/state.json` for a module, so parallel work on modules does not conflict. Setup tells git to merge `approvals.jsonl` by keeping both sides' lines; their order does not matter.
+- `v`, and `cells` keyed by stage. Each cell has `at`, in one of three shapes (`file` and `section`; `file`; `files`, a list of path patterns), and `from`, a map of the earlier cells it was built against (`system/design`, `capture/requirements`) to the hash each had then. A script writes `from`; which cells feed which is a default the plugins supply.
+- Two things are computed, separately: approved (a record line matches the cell's hash) and current (every hash in `from` still matches). Guards allow test, implement, and demo only from cells that are both.
+- An agent may mark a stale, approved cell current without changing it, with a reason. The reason is kept in `state.json`, not in the cell, because writing in the cell would lapse its approval. The next approval step lists these beside the assumptions.
+
 Still open, for step 4:
 
 - To try on the throwaway: that the prompt hook sees a plugin command such as `/rfr-process:approve` as typed, and whether the sandbox can make the record read-only to the agent's shell while the hook still writes it.
-- The formats of `state.json` and the assumptions section.
+- The format of the assumptions section, and of `questions.md`.
 - Where demo evidence and the record of deployments are kept, and how much history of each.
 - Whether this agrees with the rebuild plan's sections on the process and its "packet". Here a packet is read as the requirements, design, and documentation of one feature. The session that wrote this could not read the plan.
 - Core's README and roadmap do not have `rfr-gate` yet.
