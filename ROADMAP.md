@@ -37,6 +37,7 @@ The maintainer's decisions, made after the rebuild plan. [docs/the-process.md](d
 - You approve concept, requirements, design, documentation, and deploy. Agents carry out test, implement, and demo.
 - An approval is one line in a record committed to the project: what, a hash of its content, who, when, and how. A cell is approved only while a line matches its current content, so an edit lapses the approval.
 - Three ways to write a line, one format: typed (a hook writes it when the person types the approval; the default, and a safeguard, not proof), signed (the person's key; allowed for by the format, not built until needed, and local sessions only), and review (written by `rfr-gate` from a GitHub review). Why typed is not proof: the prompt hook also fires for scheduled tasks, subagent reports, and messages from other sessions, with nothing to tell them apart.
+- The guards that hold a project to the process ship in `rfr-process`, not `rfr-core`: they refuse test, implement, demo, and deploy work from a cell that is not approved and current, or that an open question blocks, and refuse an agent's writes to the record. A project on "rules only" has no use for them.
 - Two ways to run the first four stages: straight through, the default, where agents write concept to documentation in one run and the person approves all four at once; or stage by stage, for large or high-stakes work. Straight through needs a rule for when an agent may ask (only what it cannot work out and cannot cheaply get wrong, in one batch at the start) and an assumptions list reviewed with the documentation.
 - `rfr-gate` is its own plugin, in Core: approvals as GitHub reviews, the `rfr-agent` App, branch protection, the reusable workflow. The README now offers three setups.
 - The smallest process is one file with eight headings.
@@ -90,7 +91,6 @@ Still open, for step 4:
 
 - To try on the throwaway: that the prompt hook sees a plugin command such as `/rfr-process:approve` as typed, and whether the sandbox can make the record read-only to the agent's shell while the hook still writes it.
 - Whether this agrees with the rebuild plan's sections on the process and its "packet". Here a packet is read as the requirements, design, and documentation of one feature. The session that wrote this could not read the plan.
-- Core's README and roadmap do not have `rfr-gate` yet.
 
 ## Handoff
 
