@@ -8,7 +8,7 @@ Work across the organization's repositories, and the handoff for a session that 
 |---|---|---|
 | 1 | Approve the rebuild plan | Done (archive pull request #279) |
 | 2 | Scaffold the organization | The agent's part is in pull requests on each repository; the maintainer's part is in Settings (below) |
-| 3 | Core, rules only: `rfr-core` with its guards, `setup`, and rules; tried on a throwaway repository, then one real project | Next |
+| 3 | Core, rules only: `rfr-core` with its guards, `setup`, and rules; tried on a throwaway repository, then one real project | Under way: the guards and five rules are in Core, at `rfr-core` 0.3.0, not released. `setup` is next |
 | 4 | Core, the process: `rfr-process` (the lifecycle, tried first in a folder with no remote), `rfr-gate` (GitHub enforcement, tried on a throwaway repository first), and `rfr-engineering` as its first stages | |
 | 5 | Move XR Studio In A Box, with `rfr-web`. The acceptance test: one approval, no interruptions, a preview and a tutorial at the end | |
 | 6 | The other projects, one at a time (Kettlebird website; Open3DPuppet with `rfr-unreal`), then the first stable release | |
@@ -99,6 +99,14 @@ Still open, for step 4:
 
 - To try on the throwaway: that the prompt hook sees a plugin command such as `/rfr-process:approve` as typed, and whether the sandbox can make the record read-only to the agent's shell while the hook still writes it.
 
+## Cloud sessions
+
+Found on 2026-11-30, from Claude Code's documentation: a cloud session that Anthropic hosts does not add the marketplaces a repository lists, and gets plugins only from the person's claude.ai account or from an organization's managed settings. [docs/channels.md](docs/channels.md) says so. The maintainer works in both local and cloud sessions, so before step 3's trial:
+
+- Try adding the `rfr` marketplace to a personal account at claude.ai/customize/plugins, and see whether a branch can be chosen there. If not, the `latest` channel cannot be used from a cloud session on a personal account, and the maintainer's own projects need another way to try unreleased plugins there.
+- Try `claude plugin list --json` inside a cloud session: `setup` uses it to find the installed rfr plugins, and the documentation does not say it behaves the same there.
+- Decide what a project does about the guards in a cloud session that has the rules, which are committed, and not the plugin.
+
 ## Standing on its own
 
 Once the old repository is archived, a reader finds everything in these repositories and never needs it. Until step 8:
@@ -115,4 +123,5 @@ Once the old repository is archived, a reader finds everything in these reposito
 - **CI in every domain repository** is a copy of Core's (`.github/scripts/`, `ci.yml`, `release.yml`); change it in Core first. Why: Core's ADR 0001.
 - **Releases** are the maintainer's decision: Actions, Release, Run workflow, in the repository that holds the plugin. Dry run by default.
 - **State on 2026-11-30:** the process was redefined (section above) and the front door's README and docs changed to match. No plugin code changed.
-- **Next:** step 3 in Core. Its roadmap lists what carries over, including a guard fix found while planning this: the MCP guard refused Claude Code's own session tool `add_repo`, which changes the session and not an outside service.
+- **State on 2026-11-30, later:** step 3 is under way in Core. The rules are five, written new (CORE-001 to CORE-005), not the earlier nine; Core's roadmap has the reasons and the gate each must pass before 1.0.0.
+- **Next:** `setup`, in Core. Core's roadmap has the build order for the rest of step 3.
