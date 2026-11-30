@@ -1,6 +1,6 @@
 # Roadmap
 
-Work across the organization's repositories, and the handoff for a session that has none of the conversation behind it. Each repository's own open work is in its `ROADMAP.md`. The plan is the [rebuild plan](https://github.com/lifelike-and-believable/rules-for-robots/blob/3f422311c6c331689ea69a3d94e41e3dd052cb07/docs/rebuild-plan.md), approved on 2026-11-15; its section 10 has the maintainer's decisions (D1 to D8).
+Work across the organization's repositories, and the handoff for a session that has none of the conversation behind it. Each repository's own open work is in its `ROADMAP.md`. The rebuild was planned and approved on 2026-11-15; the maintainer's decisions (D1 to D8) and those made since are in [docs/decisions.md](docs/decisions.md).
 
 ## The steps
 
@@ -13,7 +13,7 @@ Work across the organization's repositories, and the handoff for a session that 
 | 5 | Move XR Studio In A Box, with `rfr-web`. The acceptance test: one approval, no interruptions, a preview and a tutorial at the end | |
 | 6 | The other projects, one at a time (Kettlebird website; Open3DPuppet with `rfr-unreal`), then the first stable release | |
 | 7 | Creation: `rfr-creation`, from the logo and intro-film trials | |
-| 8 | Archive: the old repository moves here as `rules-for-robots-legacy` and is archived | |
+| 8 | Archive: the old repository moves here as `rules-for-robots-legacy` and is archived. Before that, nothing in these repositories sends a reader to it (below) | |
 
 ## Step 2, the maintainer's part
 
@@ -99,10 +99,19 @@ Still open, for step 4:
 
 - To try on the throwaway: that the prompt hook sees a plugin command such as `/rfr-process:approve` as typed, and whether the sandbox can make the record read-only to the agent's shell while the hook still writes it.
 
+## Standing on its own
+
+Once the old repository is archived, a reader finds everything in these repositories and never needs it. Until step 8:
+
+- A README, a page in `docs/`, or a spec does not link to the old repository or tell a reader to look there. What it would have pointed at is brought here first: the decisions are in `docs/decisions.md`, and the process specs arrive in Core's `docs/specs/` at step 4.
+- Three references remain, each temporary: the README's status paragraph, which says where the plugins in use are until the new ones are listed; `docs/moving-from-the-old-marketplace.md`; and the roadmaps' notes on what to carry over. The first two go when no project uses the old marketplace, and the third as each item is carried over.
+- A commit that carries a file over still names its source, as provenance. That is a record, not a place a reader is sent.
+- At step 8, search every repository for the old repository's name, and add that search to the checks if anything was found.
+
 ## Handoff
 
 - **State on 2026-11-15:** the six repositories are scaffolded, each in one pull request: this front door with an empty `rfr` marketplace; `.github` with the profile, brand, and community files; Core and Engineering with CI and the release workflow working on an empty plugin (`rfr-core`, `rfr-engineering`, both 0.1.0 and not for release); Creation and Research with their scope and no plugin.
-- **The old repository** (`lifelike-and-believable/rules-for-robots`) is frozen for features and is still what projects use. It is retired once the new plugins are ready (step 8). The rebuild plan is not on its `main`: it is on the branch `claude/bold-tesla-umfbvm`, and links here point at that commit. Merge the branch before archiving, so the plan is not lost with it. Its `docs/handoff.md` has the full history up to the rebuild.
+- **The old repository** (`lifelike-and-believable/rules-for-robots`) is frozen for features and is still what projects use. It is retired once the new plugins are ready (step 8). The rebuild plan is not on its `main`; it is on the branch `claude/bold-tesla-umfbvm`. What still matters from it is now in `docs/decisions.md` and this roadmap, so nothing here links to it. Merging the branch before archiving keeps the archive complete. Its `docs/handoff.md` has the full history up to the rebuild.
 - **CI in every domain repository** is a copy of Core's (`.github/scripts/`, `ci.yml`, `release.yml`); change it in Core first. Why: Core's ADR 0001.
 - **Releases** are the maintainer's decision: Actions, Release, Run workflow, in the repository that holds the plugin. Dry run by default.
 - **State on 2026-11-30:** the process was redefined (section above) and the front door's README and docs changed to match. No plugin code changed.

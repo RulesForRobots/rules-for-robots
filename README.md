@@ -7,7 +7,7 @@
 
 Rules for Robots is a set of plugins for [Claude Code](https://code.claude.com), published in one marketplace named `rfr`.
 
-**Status:** being rebuilt in this organization. The marketplace lists no plugins yet; they arrive one at a time, starting with `rfr-core`. Until then, the plugins in use are in [lifelike-and-believable/rules-for-robots](https://github.com/lifelike-and-believable/rules-for-robots), whose marketplace is named `rules-for-robots`, so both can be installed at once. The plan is the [rebuild plan](https://github.com/lifelike-and-believable/rules-for-robots/blob/3f422311c6c331689ea69a3d94e41e3dd052cb07/docs/rebuild-plan.md); the steps and their state are in [ROADMAP.md](ROADMAP.md).
+**Status:** being rebuilt in this organization. The marketplace lists no plugins yet; they arrive one at a time, starting with `rfr-core`. Until then, the plugins in use are in [lifelike-and-believable/rules-for-robots](https://github.com/lifelike-and-believable/rules-for-robots), whose marketplace is named `rules-for-robots`, so both can be installed at once. The steps and their state are in [ROADMAP.md](ROADMAP.md), and the decisions behind them in [Decisions](docs/decisions.md).
 
 ## How it works
 
