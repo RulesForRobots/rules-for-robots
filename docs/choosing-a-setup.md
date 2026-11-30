@@ -18,7 +18,7 @@ For a project built in stages, whatever its size, wherever it is kept. It needs 
 1. Everything in "Rules only".
 2. Install `rfr-process` and run `/rfr-process:setup`.
 
-You approve the concept, the requirements, the design, and the documentation users will read, one at a time or all together after agents have drafted them in one run, and later each deployment. Agents write the tests, build what you approved, and prepare a demo without asking. Following the documentation against the result is how you validate it. Your approvals are records in the project that agents cannot write. [The process](the-process.md) describes the stages, and how a small project keeps all of it in one file.
+You approve the concept, the requirements, the design, and the documentation users will read, all together after agents have drafted them in one run, or one at a time if you prefer, and later each deployment. Agents write the tests, build what you approved, and prepare a demo without asking. Following the documentation against the result is how you validate it. Your approvals are records in the project that agents cannot write. [The process](the-process.md) describes the stages, and how a small project keeps all of it in one file.
 
 ## Process with the gate
 

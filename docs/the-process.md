@@ -56,8 +56,8 @@ Typed is what `rfr-process` uses on its own. It does not prove who approved, bec
 
 There are two ways to run the first four stages.
 
-- **Stage by stage.** You approve the concept, then the requirements, then the design, then the documentation. An agent does not start a stage until the one before it is approved.
-- **Straight through.** You give the idea. Agents write the concept, requirements, design, and documentation in one run, and you approve all four together at the end, as one line in the record.
+- **Straight through,** the default. You give the idea. Agents write the concept, requirements, design, and documentation in one run, and you approve all four together at the end, as one line in the record.
+- **Stage by stage,** for large or high-stakes work. You approve the concept, then the requirements, then the design, then the documentation. An agent does not start a stage until the one before it is approved.
 
 Either way, nothing after documentation starts without your approval, and agents then carry the work through test, implement, and demo without asking. Run straight through, a piece of work stops for you twice: after the documentation, and before the deployment.
 
