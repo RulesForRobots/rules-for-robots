@@ -42,7 +42,7 @@ Test, implement, and demo work proceeds only from cells that are both approved a
 
 An approval is one line added to a record kept in the project, and committed with it where the project uses git. The line says what was approved (the stage and the module), a hash of its content, who approved, when, and how.
 
-The hash is what makes an approval hold. A cell is approved only while a line matches its content as it is now, so changing an approved artifact lapses its approval, and nothing has to keep a status up to date. Changing the words lapses it; so does renaming or moving a page of a cell made of several files, or moving a stage out of `README.md` into its own file. Reformatting does not: line endings and trailing spaces are ignored. In a git project, the approval step shows what changed since you last approved. The `rfr-core` guards refuse test, implement, demo, and deploy work that depends on a cell with no matching line.
+The hash is what makes an approval hold. A cell is approved only while a line matches its content as it is now, so changing an approved artifact lapses its approval, and nothing has to keep a status up to date. Changing the words lapses it; so does renaming or moving a page of a cell made of several files, or moving a stage out of `README.md` into its own file. Reformatting does not: line endings and trailing spaces are ignored. In a git project, the approval step shows what changed since you last approved. `rfr-process` has its own guards, which refuse test, implement, demo, and deploy work that depends on a cell with no matching line.
 
 A line is written in one of three ways, in the same format:
 
