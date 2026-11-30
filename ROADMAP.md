@@ -71,10 +71,16 @@ The assumptions section:
 - The test for an entry: would a different choice change the documentation or a module's interface? Test and implement cells have no assumptions; a choice there that passes the test is raised as a question on the design or documentation.
 - Approved entries stay in place. The approval step shows only entries new or changed since the last approval (all of them in a plain folder). Disagreeing with one means the cell changes and comes back; entries are not approved one at a time.
 
+`questions.md`:
+
+- One per row, beside `state.json`; a question is filed under the row it is about. (This replaces the single `process/questions.md` of the first layout.)
+- Each entry: a heading that is the question; the lines `About:` (the cell that would change), `Raised from:` (the cell and date), and `Blocks:` (cells that cannot proceed); what was found; and a suggested answer with what it would change.
+- Tools read only `About` and `Blocks`. Guards refuse test, implement, and demo work on a cell an open question blocks.
+- The person answers in conversation; the agent changes the cell, which lapses its approval and brings it back. Once that is approved the entry is deleted, so the file holds only open questions.
+
 Still open, for step 4:
 
 - To try on the throwaway: that the prompt hook sees a plugin command such as `/rfr-process:approve` as typed, and whether the sandbox can make the record read-only to the agent's shell while the hook still writes it.
-- The format of `questions.md`.
 - Where demo evidence and the record of deployments are kept, and how much history of each.
 - Whether this agrees with the rebuild plan's sections on the process and its "packet". Here a packet is read as the requirements, design, and documentation of one feature. The session that wrote this could not read the plan.
 - Core's README and roadmap do not have `rfr-gate` yet.

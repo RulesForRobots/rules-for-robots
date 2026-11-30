@@ -92,7 +92,8 @@ process/
       README.md     the same eight headings, for this module
       design.md     moved out when it outgrew its heading
       state.json    this module's row of the grid
-  questions.md
+      questions.md  open questions about this module
+  questions.md      open questions about the system
   approvals.jsonl
   state.json
 docs/               the documentation, where users will read it
@@ -105,7 +106,7 @@ src/, tests/        wherever the project's tools expect them
 - **The project's files stay where they are.** Tests, the product, and the documentation are in their usual places, and `state.json` records where. The documentation is in its final place from the start, so its mock-ups and links never move and the demo follows the files users will read. Publish it from releases; a site published straight from the main branch would describe what is not built yet.
 - **Status is worked out, never kept by hand.** `state.json` holds where each cell lives and which earlier cells it was built against. Whether a cell is approved or stale comes from that and the record. Each module has its own `state.json`, so agents working on different modules do not collide.
 - **Assumptions are inside the cell they belong to,** in a section at its end. They are part of what you approve, so they are hashed with it, and the approval step gathers them into one list.
-- **Questions are outside, in `questions.md`.** A question raised on an approved cell must not change it, or the approval would lapse before you had answered.
+- **Questions are outside, in `questions.md`.** A question raised on an approved cell must not change it, or the approval would lapse before you had answered. Each entry says which cell it is about, which cells it blocks, and what the agent suggests. Work on a blocked cell is refused until you answer; everything else carries on. You answer in conversation, the cell changes and comes back for approval, and the entry is removed. The file holds only what is waiting on you.
 
 ## What a domain plugin adds
 
